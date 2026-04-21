@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>3D Dice</title>
+
+    <style>
+      body {
+        background: #eee;
+      }
+
+      .box {
+        width: 150px;
+        height: 150px;
+
+        margin: 300px auto;
+        perspective: 800px;
+      }
+
+      .dice {
+        width: 150px;
+        height: 150px;
+
+        position: relative;
+        transform-style: preserve-3d;
+        animation: rotate 5s linear infinite;
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotateX(0deg) rotateY(0deg);
+        }
+        50% {
+          transform: rotateX(0deg) rotateY(360deg);
+        }
+        100% {
+          transform: rotateX(360deg) rotateY(360deg);
+        }
+      }
+
+      .side {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        color: white;
+        font-size: 70px;
+        font-weight: bolder;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .front {
+        transform: translateZ(75px);
+        background: black;
+      }
+      .back {
+        transform: rotateY(180deg) translateZ(75px);
+        background: black;
+      }
+      .right {
+        transform: rotateY(90deg) translateZ(75px);
+        background: black;
+      }
+      .left {
+        transform: rotateY(-90deg) translateZ(75px);
+        background: black;
+      }
+      .upper {
+        transform: rotateX(90deg) translateZ(75px);
+        background: black;
+      }
+      .below {
+        transform: rotateX(-90deg) translateZ(75px);
+        background: black;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <div class="dice">
+        <div class="side upper">...<br />...</div>
+        <div class="side below">.</div>
+        <div class="side left">...<br />..</div>
+        <div class="side right">...</div>
+        <div class="side front">..<br />..</div>
+        <div class="side back">..</div>
+      </div>
+    </div>
+  </body>
+</html>
